@@ -15,7 +15,7 @@ import type { MetadataRoute } from 'next'
 import { BUSINESS } from '@/lib/business'
 import { publishedPages } from '@/lib/resources'
 
-const HOME_UPDATED = '2026-09-28'
+const HOME_UPDATED = '2026-12-26'
 
 export default function sitemap(): MetadataRoute.Sitemap {
     const pages = publishedPages()

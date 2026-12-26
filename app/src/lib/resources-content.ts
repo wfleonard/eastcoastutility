@@ -6,6 +6,10 @@
  * those sources. NJDEP rules were amended 2026-09-21: cite dep.nj.gov copies,
  * not Cornell LII, which still shows the old text and old section numbers.
  *
+ * Statements in the first person ("we", "our") come from Tom's interview
+ * answers, received 2026-12-26. Public facts still follow the
+ * primary source.
+ *
  * Every `tom` block is a slot for interview material. A page cannot be marked
  * published while any remain.
  */
@@ -25,7 +29,7 @@ const NJ1CALL_FAQ = { label: 'NJ One Call FAQ', url: 'https://www.nj1-call.org/f
 const NCDOT_2018 = { label: 'NCDOT bid tabulation, contract D5POC064, March 28, 2018', url: 'https://connect.ncdot.gov/letting/Division%205%20Letting/03-28-2018/D5POC064_Bid%20Tabs%20Report.pdf' }
 const IOWA_TR570 = { label: 'Iowa Highway Research Board TR-570, Trenchless Technology practices (2010)', url: 'https://rosap.ntl.bts.gov/view/dot/60806/dot_60806_DS1.pdf' }
 
-const MODIFIED = '2026-09-28'
+const MODIFIED = '2026-12-26'
 
 export const PAGES: ResourcePage[] = [
     // ── A1 ────────────────────────────────────────────────────────────────
@@ -38,7 +42,7 @@ export const PAGES: ResourcePage[] = [
         status: 'draft',
         dateModified: MODIFIED,
         answer: [
-            'Under N.J.A.C. 16:41, NJDOT has up to 45 days to decide whether a utility opening application is complete, and then up to 45 more days to approve or deny it. On paper that is about three months at the outside. Every request for more information restarts the clock for that step, which is where most of the real delay comes from.',
+            'Under N.J.A.C. 16:41, NJDOT has up to 45 days to decide whether a utility opening application is complete, and then up to 45 more days to approve or deny it. On paper that is about three months at the outside. Every request for more information restarts the clock for that step, which is where most of the real delay comes from. In our experience an NJDOT permit commonly takes 4 to 8 weeks, and longer when it goes through resubmittals.',
         ],
         sections: [
             {
@@ -56,8 +60,17 @@ export const PAGES: ResourcePage[] = [
             {
                 heading: 'What actually happens',
                 blocks: [
-                    { type: 'tom', prompt: 'Real ranges in weeks from recent jobs: fastest, typical, slowest. What made the fast one fast and the slow one slow.' },
-                    { type: 'tom', prompt: 'The most common reasons an application comes back incomplete.' },
+                    { type: 'p', text: 'Fast approvals come from complete, correct submissions that never need a resubmittal. Slow ones get stuck in back-and-forth revision requests, or waiting on a reviewer, another agency or a utility owner.' },
+                    { type: 'tom', prompt: 'Confirm 4 to 8 weeks as the typical range, and give the fastest and slowest approvals from real jobs.' },
+                    { type: 'p', text: 'These are the most common reasons our applications come back:' },
+                    { type: 'ul', items: [
+                        'Incomplete submissions: missing forms, fees, signatures or attachments.',
+                        'Plan deficiencies: missing dimensions, bore depths, offsets or existing utility locations.',
+                        'Traffic control plans that do not meet MUTCD and NJDOT standards.',
+                        'Insurance or bond certificate problems.',
+                        'Missing coordination or approvals from other agencies or utility owners.',
+                        'Resubmittals that do not fully answer the reviewer’s earlier comments.',
+                    ] },
                     { type: 'tom', prompt: 'Does the e-Permitting portal change turnaround compared with paper submittals?' },
                 ],
             },
@@ -70,14 +83,21 @@ export const PAGES: ResourcePage[] = [
                         'Crossings directly under a state highway must be encased unless NJDOT approves a waiver (form MT-159). An uncased trenchless crossing needs a PE-certified technical memo.',
                         'Highways paved within the last five years are closed to openings without a Commissioner waiver.',
                     ] },
+                ],
+            },
+            {
+                heading: 'What schedules leave out',
+                blocks: [
+                    { type: 'p', text: 'General contractors and engineers consistently underestimate the resubmittal cycle after reviewer comments, sign-offs from other agencies and utility owners, traffic control plan approval, insurance and bond paperwork, utility markouts, and seasonal or paving moratoriums.' },
+                    { type: 'p', text: 'If a project has to be finished in six weeks, a state highway permit, an NJDEP wetlands or flood hazard permit, or a railroad crossing agreement will usually rule it out. Review and coordination alone can use up the whole window.' },
                     { type: 'tom', prompt: 'How much lead time should an engineer or GC budget for the permit, counting the utility’s own internal sign-off?' },
                 ],
             },
         ],
         needsFromTom: [
-            'Real approval ranges in weeks, fastest to slowest',
-            'Most common reasons an application is sent back',
+            'Confirm the 4 to 8 week range, plus the fastest and slowest real approvals',
             'Recommended lead time to budget, including the utility’s own sign-off',
+            'Whether the e-Permitting portal changes turnaround',
         ],
         sources: [NJAC_16_41, NJAC_16_41_FEES, NJDOT_HOP],
     },
@@ -145,15 +165,27 @@ export const PAGES: ResourcePage[] = [
             {
                 heading: 'In practice',
                 blocks: [
-                    { type: 'tom', prompt: 'Who actually prepares the package on ECU jobs, and how the hand-off with the utility works.' },
+                    { type: 'p', text: 'This is how a state highway bore runs from our side:' },
+                    { type: 'ol', items: [
+                        'Confirm who owns the road, then gather existing utility records, survey data and site photos.',
+                        'Prepare the package: plan and profile drawings showing the bore path, depths, offsets and existing utilities, plus the traffic control plan, bond and fees.',
+                        'Submit, then work through the reviewer’s comments. One or more resubmittal cycles is typical. Sign-offs from utility owners and other agencies run at the same time.',
+                        'Once the permit is approved, request NJ One Call markouts, schedule around any seasonal or paving restrictions, and notify NJDOT before starting.',
+                        'Drill. NJDOT may inspect the work and the traffic control.',
+                        'After the surface is restored, request final inspection. Closeout and bond release follow acceptance.',
+                    ] },
+                    { type: 'p', text: 'The biggest delays are usually the resubmittal cycles and waiting on other agencies or utility owners. Certificates with the wrong wording, an expired date or the wrong amount are a common reason a package comes back.' },
+                    { type: 'p', text: 'We include permit coordination in the price of most jobs. As a standalone service it is a flat $1,500.' },
+                    { type: 'tom', prompt: 'Who signs and files the MT-17A on ECU jobs, and how the hand-off with the utility works.' },
                     { type: 'tom', prompt: 'Insurance and bonding amounts NJDOT has actually asked for on recent jobs.' },
                     { type: 'tom', prompt: 'When an uncased crossing waiver is worth pursuing, and how often it gets approved.' },
                 ],
             },
         ],
         needsFromTom: [
-            'Who prepares the package and how the utility hand-off works',
+            'Who signs and files, and how the utility hand-off works',
             'Real bond and insurance amounts',
+            'Who restores the surface: ECU or the GC',
             'Experience with encasement waivers',
         ],
         sources: [NJAC_16_41, NJAC_16_41_FEES, NJDOT_HOP, NJTA_LTC, MONMOUTH_REGS],
@@ -166,10 +198,11 @@ export const PAGES: ResourcePage[] = [
         description:
             'Yes. New Jersey towns regulate street openings by ordinance, and most explicitly include boring under the road. Fees, deposits and paving moratoriums differ town to town.',
         group: 'Permits',
-        status: 'draft',
+        status: 'published',
+        datePublished: '2026-12-26',
         dateModified: MODIFIED,
         answer: [
-            'Yes. New Jersey law (N.J.S.A. 40:67-1) lets every municipality set the terms for digging in or under its streets, and town ordinances typically cover boring as well as open cuts. Ocean Township’s code, for example, requires a permit to “cut, dig, drill, bore under” any public way. Expect a fee, a cash deposit or bond, insurance naming the town, and a moratorium on recently paved streets.',
+            'Yes. New Jersey law (N.J.S.A. 40:67-1) lets every municipality set the terms for digging in or under its streets, and town ordinances typically cover boring as well as open cuts. Ocean Township’s code, for example, requires a permit to “cut, dig, drill, bore under” any public way. Expect a fee, a cash deposit or bond, insurance naming the town, and a moratorium on recently paved streets. A straightforward municipal permit typically takes 1 to 3 weeks.',
         ],
         sections: [
             {
@@ -194,17 +227,28 @@ export const PAGES: ResourcePage[] = [
                 ],
             },
             {
-                heading: 'Towns with additional requirements',
+                heading: 'How long it takes, and what towns ask for',
                 blocks: [
-                    { type: 'tom', prompt: 'Towns that are straightforward and towns with extra requirements, by name (with sign-off on any town named).' },
-                    { type: 'tom', prompt: 'What a municipal application asks for that a state one does not, and typical turnaround.' },
+                    { type: 'p', text: 'In our experience a straightforward bore takes about 1 to 3 weeks to permit with a town. Some smaller towns are faster. It takes longer when the municipal engineer has to review the design or the street needs a moratorium waiver. That is still generally quicker than an NJDOT permit, which commonly takes 4 to 8 weeks or more.' },
+                    { type: 'p', text: 'Beyond the application itself, plan for these local items:' },
+                    { type: 'ul', items: [
+                        'A cash escrow or deposit for restoration, set by ordinance',
+                        'Review by the municipal engineer',
+                        'Police department approval, and paid police details for traffic control',
+                        'The town’s own pavement restoration specification',
+                        'In some towns, resident notification, restricted work hours or local contractor registration',
+                    ] },
+                ],
+            },
+            {
+                heading: 'Is there ever no permit required?',
+                blocks: [
+                    { type: 'p', text: 'Generally no. A bore that never cuts the pavement still needs bore pits, equipment in the right-of-way and traffic control, and there is typically no size or length below which a planned bore is exempt. Some towns offer a simplified permit for minor work outside the paved area.' },
+                    { type: 'p', text: 'The main exception is an emergency such as a gas leak, a water main break or a safety-related outage. Work can usually start immediately with prompt notice to the police or municipal engineer, and the permit is filed afterward, usually by the next business day. NJ One Call’s emergency markout procedure still applies. Check the town’s ordinance for its exact deadline.' },
                 ],
             },
         ],
-        needsFromTom: [
-            'Which towns are straightforward vs. have additional requirements (with sign-off)',
-            'Typical municipal turnaround and what towns ask for that NJDOT does not',
-        ],
+        needsFromTom: [],
         sources: [
             { label: 'N.J.S.A. 40:67-1 (Justia)', url: 'https://law.justia.com/codes/new-jersey/title-40/section-40-67-1/' },
             { label: 'Township of Ocean Code, Ch. 8 (eCode360)', url: 'https://ecode360.com/35338040' },
@@ -240,6 +284,14 @@ export const PAGES: ResourcePage[] = [
                 ],
             },
             {
+                heading: 'Does your crossing trigger NJDEP at all?',
+                blocks: [
+                    { type: 'p', text: 'NJDEP is involved when any part of the work, including bore pits and staging, affects a regulated resource: a regulated stream, its flood hazard area or riparian zone, freshwater wetlands or their transition areas, or the coastal zone. Contaminated soil or groundwater and significant dewatering discharges can also bring NJDEP in.' },
+                    { type: 'p', text: 'A crossing that stays entirely within paved or previously disturbed road right-of-way, with no stream, wetland, flood hazard area, coastal area or known contamination nearby, generally does not. Then the road owner’s permit is the one you need.' },
+                    { type: 'p', text: '“Stream encroachment permit” is the old name for what is now a Flood Hazard Area permit under N.J.A.C. 7:13. Streams are often bordered by wetlands, so one crossing frequently needs both flood hazard and wetlands approval.' },
+                ],
+            },
+            {
                 heading: 'Conditions on an HDD general permit',
                 blocks: [
                     { type: 'ul', items: [
@@ -256,15 +308,15 @@ export const PAGES: ResourcePage[] = [
                 heading: 'Timeline',
                 blocks: [
                     { type: 'p', text: 'NJDEP has 20 working days to find an application complete and 90 calendar days after that to decide, with one optional 30-day extension. The two rules differ on a missed deadline: a flood hazard application is deemed approved, but a wetlands application is not.' },
-                    { type: 'tom', prompt: 'Real NJDEP timelines on recent crossings, and the lead time GCs never budget.' },
-                    { type: 'tom', prompt: 'The threshold question: common crossings where NJDEP is not triggered at all.' },
+                    { type: 'p', text: 'In our experience a general permit takes about 30 to 60 days and an individual permit commonly takes 3 to 6 months or more. An individual permit comes into play when the work exceeds the general permit limits: open-cutting a stream, larger wetland or riparian disturbance, or impacts to threatened or endangered species habitat.' },
+                    { type: 'p', text: 'The lead time general contractors never budget is the work before the application: wetland delineation and a Letter of Interpretation, flood hazard verification, public notice, answering completeness deficiencies, and seasonal or species timing restrictions. That can add several months before the review clock even starts.' },
+                    { type: 'tom', prompt: 'Do 30 to 60 days (general) and 3 to 6 months (individual) still hold under the rules amended September 21, 2026?' },
                     { type: 'tom', prompt: 'A frac-out or near-miss and how the contingency plan played out (if he will share one).' },
                 ],
             },
         ],
         needsFromTom: [
-            'Real NJDEP timelines and recommended lead time',
-            'Common crossings where NJDEP is not triggered',
+            'Confirm the timelines hold under the 2026 rules',
             'A contingency-plan story from the field',
         ],
         sources: [NJDEP_7_7A, NJDEP_7_13, NJDEP_7_7, NJDEP_UTIL, { label: 'NJDEP Resilient Environments and Landscapes (REAL) rules', url: 'https://dep.nj.gov/njreal/' }],
@@ -275,12 +327,13 @@ export const PAGES: ResourcePage[] = [
         slug: 'nj-railroad-turnpike-utility-crossing-permits',
         question: 'Railroad and toll road utility crossings in New Jersey: who approves what?',
         description:
-            'Each New Jersey railroad and toll authority runs its own crossing process, with its own fees, insurance and depth rules. HDD under track is often treated as a variance.',
+            'Each New Jersey railroad and toll authority runs its own crossing process, with its own fees and rules. Plan on 3 to 12 months for a railroad and 2 to 4 months for the Turnpike Authority.',
         group: 'Permits',
-        status: 'draft',
+        status: 'published',
+        datePublished: '2026-12-26',
         dateModified: MODIFIED,
         answer: [
-            'There is no single permit. Each railroad (NJ TRANSIT, Amtrak, Conrail, CSX and Norfolk Southern) and each toll road authority has its own application, fees, insurance requirement and engineering spec. Review fees alone run from $750 to over $5,000 per crossing, and railroad protective liability insurance and flagging are extra. Several railroads treat HDD under track as a special case.',
+            'There is no single permit. Each railroad (NJ TRANSIT, Amtrak, Conrail, CSX and Norfolk Southern) and each toll road authority has its own application, fees, insurance requirement and engineering spec. Review fees alone run from $750 to over $5,000 per crossing, and railroad protective liability insurance and flagging are extra. Plan on 3 to 12 months for a railroad, 2 to 4 months for the Turnpike or Parkway, and $1,800 to $2,500 a day for each railroad flagger.',
         ],
         sections: [
             {
@@ -293,6 +346,19 @@ export const PAGES: ResourcePage[] = [
                         ['CSX', 'CSX Property Portal', '$3,315 standard, $5,575 variance', 'HDD is always a variance'],
                         ['Norfolk Southern', 'RailPros portal', '$2,500 pipeline crossing', '$1,900 RPL risk fee option'],
                     ] },
+                ],
+            },
+            {
+                heading: 'How long each one takes',
+                blocks: [
+                    { type: 'p', text: 'These are the lead times we plan around, from application to permission to work:' },
+                    { type: 'table', head: ['Owner', 'Lead time', 'What drives it'], rows: [
+                        ['NJ Turnpike / Garden State Parkway', '2–4 months', 'Engineering review, traffic control plan, bond and inspection'],
+                        ['Conrail', '3–6 months', 'PE-sealed plan and profile, then a license agreement and right of entry'],
+                        ['NJ TRANSIT', '4–9 months', 'Engineering review of the bore design, plus a force account agreement for flagging and inspection'],
+                        ['Amtrak', '6–12 months', 'Engineering review, stricter on electrified Northeast Corridor track, plus a force account agreement'],
+                    ] },
+                    { type: 'p', text: 'Every one of them sets its own insurance requirements and must be named on the policy. Get the required limits in writing for your specific crossing before you price the job. Limits your current policy does not meet are a common hole in a low bid.' },
                 ],
             },
             {
@@ -311,16 +377,11 @@ export const PAGES: ResourcePage[] = [
                 heading: 'Flagging: the number that surprises people',
                 blocks: [
                     { type: 'p', text: 'Published flagging rates are $1,500 a day at Amtrak and $2,100 a day at CSX, and a flagger is typically required for the whole time a crew is on railroad property.' },
-                    { type: 'tom', prompt: 'Real flagging costs on a recent crossing, who paid, and how many days it ran.' },
-                    { type: 'tom', prompt: 'Realistic lead time per railroad and for NJTA, and insurance limits actually required.' },
+                    { type: 'p', text: 'What we see on New Jersey jobs is $1,800 to $2,500 per day per flagger. The contractor pays it, and flaggers have to be booked 3 to 4 weeks out.' },
                 ],
             },
         ],
-        needsFromTom: [
-            'Real flagging cost and duration from a job',
-            'Realistic lead times per railroad / NJTA',
-            'Insurance limits actually required',
-        ],
+        needsFromTom: [],
         sources: [
             { label: 'NJ TRANSIT permitting', url: 'https://www.njtransit.com/permitting' },
             { label: 'N.J.A.C. 16:77-1.4, NJ TRANSIT utility fees (Cornell LII)', url: 'https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-16-77-1-4' },
@@ -386,14 +447,15 @@ export const PAGES: ResourcePage[] = [
                 heading: 'When a markout is wrong or missing',
                 blocks: [
                     { type: 'p', text: 'Call NJ One Call with the original ticket number, name the utility that did not mark, and request an update ticket. Under the rules, an operator that fails to mark is liable for the excavator’s resulting costs and downtime. If you hit a gas or hazardous-liquid line, call 911 first, then the operator.' },
+                    { type: 'p', text: 'When something looks wrong, we call for a re-mark and document it. Watch for private laterals in particular: do not assume a markout covers them.' },
                     { type: 'tom', prompt: 'A real story of a markout being wrong or a utility not showing, and what happened next.' },
                     { type: 'tom', prompt: 'What an incomplete markout looks like in the field.' },
                 ],
             },
         ],
         needsFromTom: [
+            'A real wrong-markout story, with sign-off',
             'Potholing practice along a bore path',
-            'A real wrong-markout story',
             'What an incomplete markout looks like',
         ],
         sources: [NJ1CALL_RULES, NJ1CALL_FAQ, { label: 'APWA uniform color code and marking guidelines', url: 'https://www.apwa.org/wp-content/uploads/APWA-Guide_UniformTempMarkingsNEW-V1-02-25-22.pdf' }],
@@ -404,40 +466,71 @@ export const PAGES: ResourcePage[] = [
         slug: 'directional-boring-cost-per-foot-new-jersey',
         question: 'How much does directional boring cost per foot in New Jersey?',
         description:
-            'Directional boring in New Jersey is priced per foot plus mobilization, and the range is driven by diameter, length, soil and rock, and permitting more than by the footage itself.',
+            'Directional boring in New Jersey runs about $25 to $60 per foot in soil and two to three times that in rock, plus $2,500 to $5,000 mobilization. Small jobs start around $6,000.',
         group: 'Cost',
-        status: 'draft',
+        status: 'published',
+        datePublished: '2026-12-26',
         dateModified: MODIFIED,
         answer: [
-            // The NJ range must come from Tom. Public figures below are out-of-state and dated.
-            'Directional boring is priced per linear foot plus mobilization, and in New Jersey the per-foot number moves most with pipe diameter, bore length, ground conditions and the permits involved.',
+            'Directional boring in New Jersey costs about $25 to $60 per foot in soil, and two to three times that in rock. Mobilization adds $2,500 to $5,000, and the smallest job worth bringing a rig out for is about $6,000. Those are our own numbers as of December 2026, and they do not include surface restoration.',
         ],
         sections: [
             {
                 heading: 'New Jersey price ranges',
                 blocks: [
-                    { type: 'tom', prompt: 'Per-foot ranges for common jobs (small conduit, 4–8 in. water/gas, larger), and when mobilization is charged separately.' },
+                    { type: 'table', head: ['Item', 'Typical range'], rows: [
+                        ['Drilling in soil', '$25–$60 per foot'],
+                        ['Drilling in rock', '2 to 3 times the soil rate'],
+                        ['Mobilization', '$2,500–$5,000'],
+                        ['Minimum job', 'About $6,000'],
+                        ['Permit coordination', 'Included on most jobs; $1,500 flat if standalone'],
+                    ] },
+                    { type: 'p', text: 'As a rough example, 300 feet in soil works out to $7,500 to $18,000 of drilling plus mobilization, or about $10,000 to $23,000 before restoration, traffic control and any permit or flagging fees. A big job for us is around 1,500 feet of 12-inch.' },
+                    { type: 'p', text: 'These are planning ranges, not a quote. Ground conditions and access decide where a specific job lands.' },
                 ],
             },
             {
                 heading: 'What moves the price, ranked',
                 blocks: [
-                    { type: 'tom', prompt: 'The cost drivers ranked from biggest to smallest, including the rock multiplier.' },
-                    { type: 'tom', prompt: 'What customers most often underestimate.' },
+                    { type: 'ol', items: [
+                        'Rock. It multiplies the per-foot price by two to three.',
+                        'Length.',
+                        'Diameter.',
+                        'Access for the rig, the pits and the pipe.',
+                        'Surface restoration.',
+                        'Permits.',
+                    ] },
+                ],
+            },
+            {
+                heading: 'What people underestimate',
+                blocks: [
+                    { type: 'p', text: 'Restoration. It is usually handled by the general contractor rather than the driller, so it does not show up in the boring price, and it gets left out of the budget. The other costs that sit outside a per-foot number are traffic control, police details and, near a railroad, flaggers at $1,800 to $2,500 per day each.' },
+                ],
+            },
+            {
+                heading: 'Red flags in a low bid',
+                blocks: [
+                    { type: 'ul', items: [
+                        'A per-foot price well below the soil range with no rock clause or ground-condition contingency. That usually means change orders later.',
+                        'Permits, traffic control, police details or railroad flaggers that are excluded or vague.',
+                        'No mention of who does the restoration.',
+                        'Mobilization or a minimum too low to cover real costs.',
+                        'A schedule that ignores NJDOT, NJDEP or railroad lead times.',
+                        'Insurance limits that will not meet the railroad’s or agency’s requirements.',
+                        'No allowance for potholing or verifying existing utilities.',
+                    ] },
+                    { type: 'p', text: 'A bid that competes only on footage usually shifts the risk and the cost back to the general contractor once the job starts.' },
                 ],
             },
             {
                 heading: 'Public bid data for comparison',
                 blocks: [
-                    { type: 'p', text: 'State DOT bid results give a floor for simple conduit work, but they are out of state and several years old. A 2018 North Carolina DOT conduit contract received directional drilling bids of $27.70 and $33.00 per foot for 1- to 3-inch conduit across 8,200 feet. New Jersey jobs with permits, traffic control and restoration will typically price above public figures like these.' },
+                    { type: 'p', text: 'State DOT bid results are a useful check on simple conduit work, but they are out of state and several years old. A 2018 North Carolina DOT conduit contract received directional drilling bids of $27.70 and $33.00 per foot for 1- to 3-inch conduit across 8,200 feet. That sits toward the low end of our New Jersey soil range, as you would expect for a long run of small conduit.' },
                 ],
             },
         ],
-        needsFromTom: [
-            'NJ per-foot ranges by job type, and mobilization',
-            'Cost drivers ranked, with the rock multiplier',
-            'What customers underestimate',
-        ],
+        needsFromTom: [],
         sources: [NCDOT_2018],
     },
 
@@ -446,33 +539,51 @@ export const PAGES: ResourcePage[] = [
         slug: 'hdd-vs-open-cut-cost-comparison',
         question: 'HDD vs. open-cut trenching: when is each actually cheaper?',
         description:
-            'Open-cut trenching is often cheaper per foot in open, unpaved ground. HDD usually wins once pavement restoration, traffic control, depth or an obstacle enters the job.',
+            'Trenching is usually cheaper under about 100 to 150 feet in grass with shallow cover. Under pavement, directional drilling starts to win at roughly 30 to 50 feet.',
         group: 'Cost',
-        status: 'draft',
+        status: 'published',
+        datePublished: '2026-12-26',
         dateModified: MODIFIED,
         answer: [
-            'In open, unpaved ground with nothing to cross, trenching is often the cheaper choice: on one public DOT contract, trenching bid at $12–$13 a foot against $27.70–$33 for directional drilling of the same conduit. HDD usually wins once the line has to go under pavement, a road, a railroad, a stream or anything that must stay in service, because restoration and disruption costs grow faster than drilling costs.',
+            'In grass or open ground with less than about 4 to 5 feet of cover, open-cut trenching is usually cheaper for runs under about 100 to 150 feet. Under pavement the crossover drops to roughly 30 to 50 feet, because restoration costs more than the bore almost immediately. Crossings of state highways, railroads, streams and wetlands favor directional drilling at virtually any length.',
         ],
         sections: [
             {
+                heading: 'The crossover at a glance',
+                blocks: [
+                    { type: 'table', head: ['Situation', 'Usually cheaper'], rows: [
+                        ['Grass or open ground, under 4–5 ft of cover, under about 100–150 ft', 'Open cut'],
+                        ['Grass or open ground, longer runs', 'HDD'],
+                        ['Under pavement, under about 30–50 ft', 'Open cut'],
+                        ['Under pavement, over about 30–50 ft', 'HDD'],
+                        ['Deeper than about 6 ft', 'Shifts toward HDD as shoring and dewatering add up'],
+                        ['State highway, railroad, stream or wetland crossing', 'HDD at virtually any length'],
+                    ] },
+                    { type: 'p', text: 'These are rules of thumb from our own pricing. Rock can move any of them, because it multiplies the drilling cost by two to three.' },
+                ],
+            },
+            {
+                heading: 'When we tell customers to just dig it',
+                blocks: [
+                    { type: 'ul', items: [
+                        'The run is short and shallow in grass or open ground. Our minimum of about $6,000 and mobilization of $2,500 to $5,000 cost more than the trench.',
+                        'The area is already being excavated or rebuilt, so restoration is happening anyway.',
+                        'There is no room for bore pits.',
+                        'The corridor is too congested with existing utilities to steer through safely.',
+                        'It is a gravity line, such as a sewer, that needs tight grade control. Trenching does that better.',
+                    ] },
+                ],
+            },
+            {
                 heading: 'Why the answer flips',
                 blocks: [
+                    { type: 'p', text: 'Under pavement, an open cut brings saw-cutting, new base, paving, mill-and-overlay or infrared seam requirements, police details and lane closures. General contractors usually miss the crossover because they compare the footage price and leave out restoration. On footage alone trenching often does look better: on one public DOT contract, trenching bid at $12–$13 a foot against $27.70–$33 for directional drilling of the same conduit.' },
                     { type: 'p', text: 'The direct cost of digging is only part of an open-cut job. A 2010 Iowa DOT research report on trenchless methods cites estimates that up to 70% of the total cost of an underground utility project can be backfill, compaction and replacing pavement and landscaping. HDD also costs little more as depth increases, while a trench gets wider, needs shoring and costs more with every foot of depth.' },
                     { type: 'p', text: 'The same report is candid about HDD’s risks: settlement, heave and drilling-fluid returns, and a failed trenchless job can cost considerably more than a trench would have.' },
                 ],
             },
-            {
-                heading: 'The crossover in practice',
-                blocks: [
-                    { type: 'tom', prompt: 'The honest crossover: at what distance, depth and surface type does trenching win?' },
-                    { type: 'tom', prompt: 'When he tells a customer to just dig it.' },
-                ],
-            },
         ],
-        needsFromTom: [
-            'Honest crossover by distance, depth and surface',
-            'When he tells customers to trench instead',
-        ],
+        needsFromTom: [],
         sources: [NCDOT_2018, IOWA_TR570],
     },
 ]

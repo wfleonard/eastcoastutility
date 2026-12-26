@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 
 type Props = { onContactClick: () => void };
 
@@ -27,6 +28,9 @@ export default function Header({ onContactClick }: Props) {
                     <a href="#about" className="hover:text-accent">
                         About
                     </a>
+                    <Link href="/resources" className="hover:text-accent">
+                        Resources
+                    </Link>
                     <button
                         type="button"
                         onClick={onContactClick}
